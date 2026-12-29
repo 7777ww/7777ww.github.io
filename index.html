@@ -142,6 +142,7 @@ h4{font-size:15px;margin-bottom:4px}
 .slide .step{display:block;border-width:2px}
 .slide .step.sm{align-self:center}
 .slide .step-h{min-height:0;display:block}
+.step-h a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .slide .step-b{align-content:start;color:var(--ink2)}
 .slide .mini{border-width:2px;background:var(--bg)}
 .slide .mini p{color:var(--ink)}
@@ -271,7 +272,7 @@ footer{padding:40px 0 64px;font-size:14px;color:var(--muted)}
         <p class="arr">→</p>
 
         <div class="step">
-          <div class="step-h"><p class="st">Step 2 · Audit - inspired by COBA</p><p>Fixes the LLM-as-a-judge trust problem.</p></div>
+          <div class="step-h"><p class="st">Step 2 · Audit - inspired by <a href="https://proceedings.mlr.press/v306/suh26a.html">COBA</a></p><p>Fixes the LLM-as-a-judge trust problem.</p></div>
           <div class="step-b">
             <p>Split the benchmark into four parts:</p>
             <div class="chips"><span class="chip o">Questions</span><span class="chip o">Evidence</span><span class="chip o">Answers</span><span class="chip o">Scoring</span></div>
@@ -321,7 +322,7 @@ footer{padding:40px 0 64px;font-size:14px;color:var(--muted)}
           </div>
         </div>
       </div>
-      <p class="cite">Ideas from: COBA audit, Suh et al. (2026), <a href="https://proceedings.mlr.press/v306/suh26a.html">AgentSuite</a>, ICML 2026 · <a href="https://arxiv.org/abs/2505.22954">Darwin Gödel Machine</a>, arXiv:2505.22954 · <a href="https://arxiv.org/abs/2508.03680">Agent Lightning</a>, arXiv:2508.03680 · GRPO from <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath</a>, arXiv:2402.03300.</p>
+      <p class="cite">Ideas from: <a href="https://proceedings.mlr.press/v306/suh26a.html">COBA: component-based benchmark auditing</a>, Suh et al., ICML 2026 · <a href="https://arxiv.org/abs/2505.22954">Darwin Gödel Machine</a>, arXiv:2505.22954 · <a href="https://arxiv.org/abs/2508.03680">Agent Lightning</a>, arXiv:2508.03680 · GRPO from <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath</a>, arXiv:2402.03300.</p>
     </div>
   </div>
 
@@ -374,7 +375,7 @@ footer{padding:40px 0 64px;font-size:14px;color:var(--muted)}
       <div class="card"><h4>Most failures were the harness</h4><p class="small">Of 192 failed steps in 745, about 72% traced to the harness, not the model. Redesigning the agent–harness interface came before any prompt work.</p></div>
       <div class="card"><h4>Best-only gets stuck</h4><p class="small">Editing only the current best design converges early. Keeping every scored design gives the search somewhere else to go.</p></div>
     </div>
-    <p class="note">Ideas from: COBA component-based benchmark auditing (Suh et al., 2026, <a href="https://proceedings.mlr.press/v306/suh26a.html">AgentSuite</a>, ICML 2026) · <a href="https://arxiv.org/abs/2505.22954">Darwin Gödel Machine</a> (Zhang et al., 2025) · <a href="https://arxiv.org/abs/2508.03680">Agent Lightning</a> · GRPO from <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath</a>. Built at my current employer; the code is not public.</p>
+    <p class="note">Ideas from: <a href="https://proceedings.mlr.press/v306/suh26a.html">COBA: component-based benchmark auditing</a> (Suh et al., ICML 2026) · <a href="https://arxiv.org/abs/2505.22954">Darwin Gödel Machine</a> (Zhang et al., 2025) · <a href="https://arxiv.org/abs/2508.03680">Agent Lightning</a> · GRPO from <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath</a>. Built at my current employer; the code is not public.</p>
   </div>
 </div></section>
 
@@ -402,7 +403,7 @@ footer{padding:40px 0 64px;font-size:14px;color:var(--muted)}
       <h3>AI Engineer · blockchain security</h3>
       <ul>
         <li><b>Built a recursive self-improvement framework</b> for forensic QA agents: a large model redesigns a small local model's answering pipeline between generations.</li>
-        <li><b>Made the benchmark trustworthy</b> with a component-based, multi-layer audit inspired by COBA; detection of planted gold errors rose from 52% to 97%.</li>
+        <li><b>Made the benchmark trustworthy</b> with a component-based, multi-layer audit inspired by <a href="https://proceedings.mlr.press/v306/suh26a.html">COBA</a>; detection of planted gold errors rose from 52% to 97%.</li>
         <li><b>Brought AI into an existing SaaS product</b> so users can operate product features in natural language.</li>
       </ul>
     </div>
