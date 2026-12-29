@@ -92,6 +92,76 @@ h4{font-size:15px;margin-bottom:4px}
 .sw.box{height:12px;width:12px;border-radius:3px}
 .sw.soft{background:var(--s1-soft)}
 
+/* framework diagram */
+.fw{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr 18px 1fr;gap:6px;align-items:stretch}
+.step{display:flex;flex-direction:column}
+.step-h{min-height:70px;display:flex;align-items:center}
+.step-b{flex:1;align-content:space-evenly}
+.fw>.arr{align-self:center}
+.step{border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--surface)}
+.step.dashed{border-style:dashed}
+.step-h{background:var(--hero);color:var(--hero-ink);padding:10px 12px}
+.step-h .st{font-weight:700;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.step-h p+p{font-size:12px;color:var(--hero-sub);margin-top:2px}
+.step-h .badge.run{border-color:var(--hero-sub);color:var(--hero-ink)}
+.step-b{padding:10px;display:grid;gap:7px;font-size:13.5px;line-height:1.4;color:var(--ink)}
+.step-b .chips{margin:6px 0 0}.step-b>.chips{margin:0}
+.chips.c1,.chips.c3{grid-template-columns:1fr}
+.chip.big{padding:8px;font-size:13px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg)}
+.mini .mini{margin-top:6px}
+.step-b b{color:var(--ink)}
+.mini{border:1.5px solid var(--ink);border-radius:8px;padding:8px 10px;background:var(--bg)}
+.mini.blue{border-color:var(--s1)}
+.mini.plan{border-style:dashed;border-color:var(--s2);background:var(--s2-bg)}
+.mini h5{margin:0 0 4px;font-size:13px;color:var(--ink);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mini ul{margin:0;padding-left:15px}
+.mini li{margin:2px 0}
+.dn{text-align:center;color:var(--muted);font-size:12px;line-height:1.1}
+.cap{font-size:12.5px}
+.res{color:var(--s2);font-weight:500}
+.res b{color:var(--s2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.chip.o{border-color:var(--s2);background:var(--s2-bg);display:inline-block;font-weight:600}
+.chip.b{border-color:var(--s1)}
+.mx{width:100%;margin:0;font-size:12px}
+.mx th{font-size:11px;color:var(--muted);font-weight:600}
+.mx td,.mx th{padding:4px 8px 4px 0;vertical-align:top}
+.mx td:last-child{white-space:nowrap}
+@media (max-width:820px){
+  .fw{grid-template-columns:1fr}
+  .fw>.arr{transform:rotate(90deg)}
+}
+@media (max-width:480px){.two{grid-template-columns:1fr}.step-b .chips.c4{grid-template-columns:repeat(2,1fr)}}
+
+/* deck-style slide */
+.slide{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px 28px 22px;width:min(1240px,100vw - 32px);margin-left:50%;transform:translateX(-50%)}
+.slide .eyebrow{margin-bottom:6px}
+.slide-t{font-size:clamp(20px,2.6vw,30px);font-weight:700;letter-spacing:-0.01em;margin-bottom:22px;color:var(--ink)}
+.slide .fw{grid-template-columns:.78fr 22px 1.3fr 22px 2.5fr 22px .78fr;gap:6px;align-items:stretch}
+.slide .arr{color:var(--ink);font-size:20px}
+.slide .step{display:block;border-width:2px}
+.slide .step.sm{align-self:center}
+.slide .step-h{min-height:0;display:block}
+.slide .step-b{align-content:start;color:var(--ink2)}
+.slide .mini{border-width:2px;background:var(--bg)}
+.slide .mini p{color:var(--ink)}
+.slide .pt{color:var(--s2);font-weight:700}
+.slide .ctr{text-align:center}
+.slide .ctr p+p{color:var(--ink2)}
+.slide .wt{border-color:var(--s2);background:var(--s2-bg)}
+.slide .chips.c4{grid-template-columns:repeat(4,1fr)}
+.slide .chips.c3{grid-template-columns:repeat(3,1fr)}
+.slide .chip{border-width:1.5px}
+.slide .chip.b{text-align:left;font-size:12px;line-height:1.35;border-color:var(--s1)}
+.slide .chip.b b{font-size:13px}
+.slide .chip.big{border-width:2px;background:var(--bg)}
+.slide .cite{font-size:12px;color:var(--ink2);margin-top:18px}
+@media (max-width:900px){
+  .slide{width:auto;margin-left:0;transform:none;padding:18px}
+  .slide .fw{grid-template-columns:1fr}
+  .slide .chips.c4,.slide .chips.c3{grid-template-columns:repeat(2,1fr)}
+}
+
 /* charts */
 .chart{position:relative}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
@@ -181,79 +251,77 @@ footer{padding:40px 0 64px;font-size:14px;color:var(--muted)}
 
   <div class="block">
     <h3>Architecture</h3>
-    <p class="sub">Two separate concerns, kept apart on purpose: first a score you can trust, then a loop that optimizes against it. The designer never touches evidence or held-out questions; the solver never sees the gold answers.</p>
+    <p class="sub">The first two steps make the score trustworthy, the third optimizes against it, and the fourth checks the result on questions nothing has seen.</p>
+    <div class="slide">
+      <p class="eyebrow">The full framework</p>
+      <p class="slide-t">A self-improving agent: from benchmark to real use</p>
+      <div class="fw">
+        <div class="step sm">
+          <div class="step-b">
+            <p class="pt">Step 1 · Benchmark</p>
+            <div class="mini"><p>Evidence</p></div>
+            <div class="mini"><p>Questions</p></div>
+            <p class="dn">↓</p>
+            <div class="mini"><p>Frontier model</p></div>
+            <p class="dn">↓</p>
+            <div class="mini"><p>Gold answers</p></div>
+          </div>
+        </div>
 
-    <div class="arch">
-      <div class="lane">
-        <div class="lane-h"><span class="tag">Lane 1 · Trusted score</span><span class="q">Fixes the LLM-as-a-judge problem: gold answers written by a model are not verified by default.</span></div>
-        <div class="flow a">
-          <div class="node">
-            <h4>1 · Benchmark <span class="badge run">run</span></h4>
-            <p>A frontier teacher model investigates the evidence and writes gold answers for 200 questions.</p>
-            <ul class="steps"><li>Three-state answers: <b>yes / no / insufficient evidence</b></li><li>A "no" is re-searched independently before it stands</li></ul>
+        <p class="arr">→</p>
+
+        <div class="step">
+          <div class="step-h"><p class="st">Step 2 · Audit - inspired by COBA</p><p>Fixes the LLM-as-a-judge trust problem.</p></div>
+          <div class="step-b">
+            <p>Split the benchmark into four parts:</p>
+            <div class="chips"><span class="chip o">Questions</span><span class="chip o">Evidence</span><span class="chip o">Answers</span><span class="chip o">Scoring</span></div>
+            <p>Each part is checked by:</p>
+            <div class="mini"><p><b>1</b> · Rules</p></div>
+            <div class="mini"><p><b>2</b> · Second model</p></div>
+            <div class="mini"><p><b>3</b> · Rebuttal</p></div>
+            <div class="mini"><p><b>4</b> · Adjudication</p></div>
+            <div class="mini"><p><b>5</b> · Person</p></div>
+            <p class="res"><b>Result:</b> caught 58 of 60 planted wrong answers (97%).</p>
           </div>
-          <div class="arr">→</div>
-          <div class="node blue">
-            <h4>2 · Audit, adapted from COBA <span class="badge run">run</span></h4>
-            <p>The benchmark is split into components, and each one is checked in layers.</p>
-            <div class="chips c4"><span class="chip">Questions</span><span class="chip">Evidence</span><span class="chip">Answers</span><span class="chip">Scoring</span></div>
-            <ul class="steps">
-              <li><b>Layer 1 · Rules</b> — free, deterministic checks on every answer</li>
-              <li><b>Layer 2 · Second-vendor model</b> — reviews each answer, expected answer hidden</li>
-              <li><b>Layer 3 · Rebuttal</b> — a counter-argument upholds, downgrades or drops each finding</li>
-              <li><b>Layer 4 · Person</b> — previews and signs off before a new gold version is cut</li>
-            </ul>
+        </div>
+
+        <p class="arr">→</p>
+
+        <div class="step">
+          <div class="step-h"><p class="st">Step 3 · Self-improvement - DGM archive</p><p>Keeps every generation, picks the next parent.</p></div>
+          <div class="step-b">
+            <p class="dn">↓ parent</p>
+            <div class="mini blue ctr"><p><b>Designer</b></p><p>A large model. Each generation it chooses what to change.</p></div>
+            <p class="dn">↓ changes one layer of the solver</p>
+            <div class="mini">
+              <p><b>Solver · Orchestration layer</b></p>
+              <div class="chips c4"><span class="chip b"><b>Prompts</b><br>Instructions</span><span class="chip b"><b>Roles</b><br>Which agents</span><span class="chip b"><b>Flow</b><br>Who runs when</span><span class="chip b"><b>Tools</b><br>Its own tools</span></div>
+              <p style="margin-top:8px"><b>Solver · Model layer</b></p>
+              <div class="mini wt"><p><b>Weights</b> · fine-tuned with Agent Lightning + GRPO</p></div>
+            </div>
+            <p class="dn">↓ every new design passes</p>
+            <div class="mini">
+              <p><b>Guarded run</b></p>
+              <div class="chips c4"><span class="chip">Static check</span><span class="chip">Dry run</span><span class="chip">Smoke test</span><span class="chip">Sandbox</span></div>
+            </div>
+            <p class="dn">↓</p>
+            <div class="chips c3"><span class="chip big">Scorer</span><span class="chip big">Promotion gate</span><span class="chip big">Overfitting checks</span></div>
+            <p class="dn">↑ answers checked against the gold answers; the score goes back to the archive</p>
           </div>
-          <div class="arr">→</div>
-          <div class="node">
-            <h4>Audited gold</h4>
-            <p>Versioned answers, each with a verdict and a record of why it is trusted. Questions still in dispute are excluded from scoring.</p>
+        </div>
+
+        <p class="arr">→</p>
+
+        <div class="step sm">
+          <div class="step-b">
+            <p class="pt">Step 4 · Test, then use</p>
+            <div class="mini"><p>Final test</p></div>
+            <p class="dn">↓</p>
+            <div class="mini"><p>Real use</p></div>
           </div>
         </div>
       </div>
-
-      <p class="down">↓ scores every design</p>
-
-      <div class="lane">
-        <div class="lane-h"><span class="tag">Lane 2 · Evolution loop</span><span class="q">One generation = one change to the solver, kept only if it survives the gate.</span></div>
-        <div class="flow b">
-          <div class="node">
-            <h4>Archive <span class="badge">built</span></h4>
-            <p>DGM-style: every scored design is kept, and the platform samples the next parent. Higher score raises the odds, more children lower them, so a weaker design can be a stepping stone.</p>
-          </div>
-          <div class="arr">→</div>
-          <div class="node blue">
-            <h4>Designer <span class="badge run">run</span></h4>
-            <p>A large model. Between generations it reads the parent's failures and changes one layer of the solver.</p>
-          </div>
-          <div class="arr">→</div>
-          <div class="node">
-            <h4>Solver · small local model <span class="badge run">run</span></h4>
-            <p>The only component that runs at answer time.</p>
-            <div class="chips c4"><span class="chip">Prompts</span><span class="chip">Roles</span><span class="chip">Flow</span><span class="chip">Tools</span></div>
-            <div class="node plan" style="padding:8px 10px"><p><b>Weights</b> · fine-tuning the solver with Agent Lightning + GRPO <span class="badge next">next</span></p></div>
-          </div>
-          <div class="arr">→</div>
-          <div class="node">
-            <h4>Gate <span class="badge run">run</span></h4>
-            <p>Scored against the audited gold. A design is promoted only if it wins question by question on training, then holds on validation.</p>
-          </div>
-        </div>
-        <p class="loop">↺ score and verdict go back to the archive · rejected designs stay as evidence, never as parents by default</p>
-      </div>
-
-      <p class="down">↓ best design only</p>
-
-      <div class="out">
-        <div class="node"><h4>Held-out test</h4><p>Questions no component has seen during evolution. Evaluated once.</p></div>
-        <div class="arr">→</div>
-        <div class="node"><h4>Real use</h4><p>The frozen solver design, running on the small local model.</p></div>
-      </div>
-    </div>
-    <div class="legend">
-      <span><span class="badge run">run</span> built and behind the results below</span>
-      <span><span class="badge">built</span> implemented, not yet behind a reported result</span>
-      <span><span class="badge next">next</span> designed, not built</span>
+      <p class="cite">Ideas from: COBA audit, Suh et al. (2026), ICML 2026 · <a href="https://arxiv.org/abs/2505.22954">Darwin Gödel Machine</a>, arXiv:2505.22954 · <a href="https://arxiv.org/abs/2508.03680">Agent Lightning</a>, arXiv:2508.03680 · GRPO from <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath</a>, arXiv:2402.03300.</p>
     </div>
   </div>
 
@@ -306,7 +374,7 @@ footer{padding:40px 0 64px;font-size:14px;color:var(--muted)}
       <div class="card"><h4>Most failures were the harness</h4><p class="small">Of 192 failed steps in 745, about 72% traced to the harness, not the model. Redesigning the agent–harness interface came before any prompt work.</p></div>
       <div class="card"><h4>Best-only gets stuck</h4><p class="small">Editing only the current best design converges early. Keeping every scored design gives the search somewhere else to go.</p></div>
     </div>
-    <p class="note">Ideas adapted from: COBA component-based benchmark auditing (Suh et al., 2026) · <a href="https://arxiv.org/abs/2505.22954">Darwin Gödel Machine</a> (Zhang et al., 2025) · <a href="https://arxiv.org/abs/2508.03680">Agent Lightning</a> · GRPO from <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath</a>. Built at my current employer; the code is not public.</p>
+    <p class="note">Ideas from: COBA component-based benchmark auditing (Suh et al., 2026) · <a href="https://arxiv.org/abs/2505.22954">Darwin Gödel Machine</a> (Zhang et al., 2025) · <a href="https://arxiv.org/abs/2508.03680">Agent Lightning</a> · GRPO from <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath</a>. Built at my current employer; the code is not public.</p>
   </div>
 </div></section>
 
@@ -334,7 +402,7 @@ footer{padding:40px 0 64px;font-size:14px;color:var(--muted)}
       <h3>AI Engineer · blockchain security</h3>
       <ul>
         <li><b>Built a recursive self-improvement framework</b> for forensic QA agents: a large model redesigns a small local model's answering pipeline between generations.</li>
-        <li><b>Made the benchmark trustworthy</b> with a component-based, multi-layer audit adapted from COBA; detection of planted gold errors rose from 52% to 97%.</li>
+        <li><b>Made the benchmark trustworthy</b> with a component-based, multi-layer audit inspired by COBA; detection of planted gold errors rose from 52% to 97%.</li>
         <li><b>Brought AI into an existing SaaS product</b> so users can operate product features in natural language.</li>
       </ul>
     </div>
